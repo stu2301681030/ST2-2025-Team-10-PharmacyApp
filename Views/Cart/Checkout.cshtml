@@ -1,0 +1,47 @@
+@model PharmacyApp.Models.CheckoutViewModel
+
+@{
+    ViewData["Title"] = "Завършване на поръчката";
+    Layout = "_Layout";
+}
+
+<div class="container py-5">
+    <h2 class="fw-bold mb-4">🧾 Завършване на поръчката</h2>
+
+    <form asp-action="Checkout" method="post" class="bg-white p-4 rounded shadow-sm">
+        <div class="mb-3">
+            <label asp-for="FullName" class="form-label fw-bold">Име и фамилия</label>
+            <input asp-for="FullName" class="form-control" />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label fw-bold">Имейл</label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Address" class="form-label fw-bold">Адрес за доставка</label>
+            <textarea asp-for="Address" class="form-control"></textarea>
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="PaymentMethod" class="form-label fw-bold">Начин на плащане</label>
+            <select asp-for="PaymentMethod" class="form-select">
+                <option value="">-- Изберете --</option>
+                <option>Наложен платеж</option>
+                <option>Кредитна/Дебитна карта</option>
+                <option>Банков превод</option>
+            </select>
+            <span asp-validation-for="PaymentMethod" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success btn-lg">
+            <i class="bi bi-check-circle"></i> Потвърди поръчката
+        </button>
+
+        <a asp-action="Index" class="btn btn-outline-secondary btn-lg ms-2">Назад</a>
+    </form>
+</div>

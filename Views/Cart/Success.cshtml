@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Поръчка приета";
+    Layout = "_Layout";
+}
+
+<div class="container text-center py-5">
+    <h2 class="text-success fw-bold mb-3">✅ Поръчката е успешно приета!</h2>
+    <p>Ще се свържем с вас на посочения имейл за потвърждение на доставката.</p>
+    <a asp-controller="Medicines" asp-action="Index" class="btn btn-primary mt-3">
+        <i class="bi bi-arrow-left"></i> Обратно към продуктите
+    </a>
+</div>

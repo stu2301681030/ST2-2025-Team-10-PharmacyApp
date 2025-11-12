@@ -1,0 +1,74 @@
+@{
+    ViewData["Title"] = "Създай нова поръчка";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<h2 class="mb-4">Създай нова поръчка</h2>
+
+<form asp-action="Create" method="post" class="card p-4 shadow-sm" style="max-width:600px;">
+    <div class="mb-3">
+        <label class="form-label">Клиент</label>
+        <select name="customerId" class="form-select searchable" id="customerSelect">
+            <option></option>
+            @foreach (var c in ViewBag.Customers)
+            {
+                <option value="@c.Id">@c.FullName</option>
+            }
+        </select>
+        <input type="text" id="customCustomerName" name="customCustomerName" class="form-control mt-2 d-none" placeholder="Въведи нов клиент" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Лекарство</label>
+        <select name="medicineId" class="form-select searchable" id="medicineSelect">
+            <option></option>
+            @foreach (var m in ViewBag.Medicines)
+            {
+                <option value="@m.Id">@m.Name (@m.Price лв)</option>
+            }
+        </select>
+        <input type="text" id="customMedicineName" name="customMedicineName" class="form-control mt-2 d-none" placeholder="Въведи ново лекарство" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Количество</label>
+        <input type="number" name="quantity" class="form-control" min="1" value="1" />
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">Създай</button>
+    <a asp-action="Index" class="btn btn-secondary w-100 mt-2">Назад</a>
+</form>
+
+<script>
+    $(document).ready(function () {
+       
+        $('.searchable').select2({
+            placeholder: 'Избери или въведи...',
+            allowClear: true,
+            width: '100%',
+            tags: true 
+        });
+
+       
+        $('#customerSelect').on('select2:select', function (e) {
+            var data = e.params.data;
+            if (data.id === data.text) { 
+                $('#customCustomerName').val(data.text).removeClass('d-none');
+            } else {
+                $('#customCustomerName').addClass('d-none');
+            }
+        });
+
+        $('#medicineSelect').on('select2:select', function (e) {
+            var data = e.params.data;
+            if (data.id === data.text) {
+                $('#customMedicineName').val(data.text).removeClass('d-none');
+            } else {
+                $('#customMedicineName').addClass('d-none');
+            }
+        });
+    });
+</script>

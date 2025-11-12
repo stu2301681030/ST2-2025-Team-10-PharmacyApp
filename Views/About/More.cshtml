@@ -1,0 +1,81 @@
+@{
+    ViewData["Title"] = "За нас — още";
+    Layout = "_Layout";
+}
+<div class="container py-5">
+    <div class="mb-4">
+        <a asp-controller="About" asp-action="Index" class="btn btn-sm btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Назад
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4 p-md-5 mb-4">
+        <h2 class="fw-bold mb-3">Нашата мисия</h2>
+        <p class="text-secondary fs-5">
+            Да бъдем надежден здравен партньор за всяко семейство. Избираме продукти
+            от доказани производители, работим по ясни стандарти за безопасност и
+            отделяме време да обясним – с човешки език – кое е най-подходящо за Вас.
+        </p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm p-4 h-100">
+                <h4 class="fw-semibold mb-3">Какво предлагаме</h4>
+                <ul class="list-unstyled feature-list">
+                    <li><i class="bi bi-capsule me-2 text-primary"></i> Лекарства без рецепта и хранителни добавки</li>
+                    <li><i class="bi bi-clipboard2-pulse me-2 text-primary"></i> Медицински изделия и консумативи</li>
+                    <li><i class="bi bi-people-heart me-2 text-primary"></i> Индивидуални консултации и проследяване</li>
+                    <li><i class="bi bi-truck me-2 text-primary"></i> Възможност за подготовка на поръчка и бързо получаване</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm p-4 h-100">
+                <h4 class="fw-semibold mb-3">Защо да изберете нас</h4>
+                <ul class="list-unstyled feature-list">
+                    <li><i class="bi bi-shield-check me-2 text-success"></i> Сертифицирани фармацевти и проверени продукти</li>
+                    <li><i class="bi bi-stars me-2 text-success"></i> Постоянни промоции и програма за лоялност</li>
+                    <li><i class="bi bi-phone me-2 text-success"></i> Съвременна система за известия и напомняния</li>
+                    <li><i class="bi bi-emoji-smile me-2 text-success"></i> Топло отношение и лична грижа към всеки клиент</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4 p-md-5 mt-4">
+        <h4 class="fw-semibold mb-3">Нашата история</h4>
+        <p class="text-secondary">
+            Аптека „Здраве“ започва като малък семеен обект, в който на първо място
+            винаги е била доверието. С времето изграждаме екип от специалисти, въвеждаме
+            дигитални решения и днес обслужваме клиенти от цялата страна. Продължаваме да
+            развиваме услугите си – с уважение към традициите и поглед напред.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2 mt-2">
+            <span class="badge rounded-pill text-bg-primary">Етика</span>
+            <span class="badge rounded-pill text-bg-success">Отговорност</span>
+            <span class="badge rounded-pill text-bg-warning">Иновация</span>
+            <span class="badge rounded-pill text-bg-info">Достъпност</span>
+        </div>
+    </div>
+
+    <div class="text-center mt-5">
+        <a asp-controller="Contact" asp-action="Index" class="btn btn-lg btn-gradient">
+            Свържи се с нас
+            <i class="bi bi-chat-dots ms-1"></i>
+        </a>
+    </div>
+</div>
+
+<style>
+    .feature-list li{ margin:.5rem 0; font-size:1.05rem; }
+    .btn-gradient{
+        background: linear-gradient(90deg,#0d6efd,#4f9cff);
+        color:#fff;border:none;border-radius:10px;padding:.8rem 1.2rem;
+        box-shadow:0 8px 20px rgba(13,110,253,.25);
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .btn-gradient:hover{ transform: translateY(-2px); color:#fff;
+        box-shadow:0 12px 26px rgba(13,110,253,.35);}
+</style>

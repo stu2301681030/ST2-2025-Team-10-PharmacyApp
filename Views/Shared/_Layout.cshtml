@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Аптека "Здраве"</title>
+
+   
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <style>
+        body {
+            display: flex;
+            height: 100vh;
+            margin: 0;
+            background-color: #f5f6fa;
+        }
+
+       
+        .sidebar {
+            width: 250px;
+            background: #2f3640;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            color: #dcdde1;
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover {
+            background: #353b48;
+            color: white;
+        }
+
+        .sidebar a i {
+            margin-right: 10px;
+        }
+
+       
+        .content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 0;
+            overflow-y: auto;
+            background: #f8f9fc;
+            min-height: 100vh;
+        }
+
+        .main-container {
+            padding: 30px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+       
+        .navbar {
+            background: #fff;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0.8rem 2rem;
+        }
+
+        .navbar-brand {
+            font-weight: 600;
+            color: #0d6efd !important;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-link {
+            color: #333 !important;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #0d6efd !important;
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 0%;
+            height: 2px;
+            background: #0d6efd;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .icon-btn {
+            background: #f1f2f6;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .icon-btn:hover {
+            background: #0d6efd;
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        .icon-btn i {
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+
+<body>
+   
+    <div class="sidebar">
+        <h2>Аптека "Здраве"</h2>
+        <a asp-controller="Dashboard" asp-action="Index"><i class="bi bi-speedometer2"></i> Табло</a>
+        <a asp-controller="Medicines" asp-action="Index"><i class="bi bi-capsule"></i> Лекарства</a>
+        <a asp-controller="Suppliers" asp-action="Index"><i class="bi bi-truck"></i> Доставчици</a>
+        <a asp-controller="Customers" asp-action="Index"><i class="bi bi-people"></i> Клиенти</a>
+        <a asp-controller="Orders" asp-action="Index"><i class="bi bi-bag"></i> Поръчки</a>
+        <a href="/Contact/Index" class="nav-link">Контакти</a>
+
+        <hr />
+        <a asp-controller="Auth" asp-action="Logout"><i class="bi bi-box-arrow-right"></i> Изход</a>
+    </div>
+
+    <div class="content">
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-controller="Dashboard" asp-action="Index">
+                    💊 Аптека „Здраве“
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-end" id="topNavbar">
+                    <ul class="navbar-nav align-items-center">
+                        <li class="nav-item mx-2"><a class="nav-link" asp-controller="Dashboard" asp-action="Index">🏠 Начало</a></li>
+                        <li class="nav-item mx-2"><a class="nav-link" asp-controller="About" asp-action="Index">ℹ️ За нас</a></li>
+                        <li class="nav-item mx-2"><a class="nav-link" asp-controller="Medicines" asp-action="Index">💊 Лекарства</a></li>
+                        <li class="nav-item mx-2"><a class="nav-link" asp-controller="Contact" asp-action="Index">📞 Контакти</a></li>
+                    </ul>
+
+                   
+                    <div class="d-flex align-items-center ms-3">
+                        <form class="d-flex" method="get" asp-controller="Medicines" asp-action="Search">
+                            <input class="form-control me-2" type="search" name="query" placeholder="Търси лекарство…">
+                            <button class="btn btn-outline-primary" type="submit">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </form>
+
+                        <a asp-controller="Cart" asp-action="Index" class="nav-link position-relative">
+                            <i class="bi bi-cart3"></i>
+                            @{
+                                var cart = Context.Session.GetString("Cart");
+                                int count = 0;
+                                if (!string.IsNullOrEmpty(cart))
+                                {
+                                    var items = Newtonsoft.Json.JsonConvert.DeserializeObject<List<PharmacyApp.Models.Medicine>>(cart);
+                                    count = items.Count;
+                                }
+                            }
+                            @if (count > 0)
+                            {
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                    @count
+                                </span>
+                            }
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="main-container">
+            @RenderBody()
+        </div>
+    </div>
+
+   
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+   
+    <div id="ai-chat" style="position:fixed; bottom:20px; right:20px; z-index:9999;">
+        <button id="chatToggle" class="btn btn-primary rounded-circle shadow" style="width:60px; height:60px;">
+            <i class="bi bi-robot fs-3 text-white"></i>
+        </button>
+    </div>
+
+    <div id="chatBox" class="card shadow-lg" 
+         style="display:none; position:fixed; bottom:100px; right:20px; width:320px; z-index:9999;">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-cpu"></i> AI Фармацевт</span>
+            <button id="closeChat" class="btn btn-sm btn-light">×</button>
+        </div>
+        <div class="card-body" id="chatMessages" style="max-height:320px; overflow-y:auto;">
+            <p class="text-muted small m-0">💬 Здравей! Попитай ме нещо за лекарства 😊</p>
+        </div>
+        <div class="card-footer">
+            <input id="chatInput" type="text" class="form-control" placeholder="Пиши тук и натисни Enter..." />
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const chatToggle = document.getElementById('chatToggle');
+        const chatBox = document.getElementById('chatBox');
+        const closeChat = document.getElementById('closeChat');
+        const chatInput = document.getElementById('chatInput');
+        const chatMessages = document.getElementById('chatMessages');
+
+        function addMsg(who, text) {
+            const p = document.createElement('p');
+            p.innerHTML = `<strong>${who}:</strong> ${text}`;
+            chatMessages.appendChild(p);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        chatToggle.addEventListener('click', () => {
+            chatBox.style.display = chatBox.style.display === 'none' ? 'block' : 'none';
+        });
+
+        closeChat.addEventListener('click', () => {
+            chatBox.style.display = 'none';
+        });
+
+        chatInput.addEventListener('keypress', async (e) => {
+            if (e.key !== 'Enter') return;
+            const q = chatInput.value.trim();
+            if (!q) return;
+
+            addMsg('👤 Вие', q);
+            chatInput.value = '';
+
+            try {
+                const res = await fetch('/api/ai/ask', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question: q })
+                });
+                const data = await res.json();
+                addMsg('🤖 AI', data.response ?? 'Няма отговор.');
+            } catch {
+                addMsg('🤖 AI', '⚠️ Грешка при връзката със сървъра.');
+            }
+        });
+    });
+    </script>
+
+</body>
+</html>

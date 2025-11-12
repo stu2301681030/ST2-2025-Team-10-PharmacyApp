@@ -1,0 +1,104 @@
+@model PharmacyApp.Models.Medicine
+
+@{
+    ViewData["Title"] = "Детайли за продукта";
+    Layout = "_Layout";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center align-items-start g-5">
+        
+        <div class="col-md-5 text-center">
+            <div class="image-wrapper shadow rounded-4 overflow-hidden">
+                <img src="@Url.Content($"~/images/{Model.ImageUrl}")"
+                     alt="@Model.Name"
+                     class="img-fluid product-image" />
+            </div>
+        </div>
+
+       
+        <div class="col-md-6">
+            <h2 class="fw-bold mb-3">@Model.Name</h2>
+
+            <p class="lead text-muted mb-4">
+                @if (Model.Name.Contains("Парацетамол"))
+                {
+                    @:Парацетамол 500mg е широко използвано обезболяващо и температуропонижаващо средство.
+                    @:Помага при главоболие, мускулни болки, настинки, грип и зъбобол. Подходящ е за възрастни и деца над 6 години.
+                    <br /><br />
+                    @:Състав: Парацетамол 500mg, помощни вещества.<br />
+                    @:Дозировка: По 1 таблетка на всеки 4–6 часа при нужда (до 4 пъти дневно).<br />
+                    @:Внимание: Да не се превишава препоръчителната доза. Да не се използва при чернодробни заболявания.
+                }
+                else if (Model.Name.Contains("Ибупрофен"))
+                {
+                    @:Ибупрофен е нестероидно противовъзпалително средство (НСПВС), което облекчава болка, възпаление и температура.
+                    <br /><br />
+                    @:Подходящ при главоболие, зъбобол, менструални болки, мускулни болки и настинка.
+                    @:Действа бързо и ефективно при възпалителни процеси.
+                    <br /><br />
+                    @:Дозировка: 200–400 mg на всеки 6–8 часа при нужда. Да не се надвишават 1200 mg дневно.
+                }
+                else
+                {
+                    @Model.Description
+                    <br /><br />
+                    @:Това лекарство е одобрено за употреба без рецепта. Прочетете листовката преди употреба и се консултирайте с лекар при съмнения.
+                }
+            </p>
+
+            <hr />
+
+            <p><strong>💰 Цена:</strong> <span class="text-primary fw-bold">@Model.Price.ToString("0.00") лв.</span></p>
+            <p><strong>📦 Наличност:</strong> @Model.Stock бр.</p>
+
+            <form asp-controller="Cart" asp-action="Add" method="post" class="mt-4">
+                <input type="hidden" name="medicineId" value="@Model.Id" />
+                <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                    <i class="bi bi-cart-plus me-1"></i> Добави в количката
+                </button>
+            </form>
+
+            <a asp-action="Index" asp-controller="Medicines"
+               class="btn btn-outline-secondary btn-lg mt-3">
+                <i class="bi bi-arrow-left"></i> Назад към всички продукти
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background: #f7f9fc;
+    }
+
+    .image-wrapper {
+        background: #f2f5ff;
+        padding: 10px;
+        border-radius: 12px;
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .product-image {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        border-radius: 8px;
+        transition: transform .4s ease;
+    }
+
+    .image-wrapper:hover .product-image {
+        transform: scale(1.05);
+    }
+
+    .btn-primary {
+        background-color: #0d6efd;
+        border: none;
+        transition: background-color .3s ease, transform .2s ease;
+    }
+
+    .btn-primary:hover {
+        background-color: #0b5ed7;
+        transform: translateY(-2px);
+    }
+</style>

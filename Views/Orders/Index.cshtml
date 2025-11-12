@@ -1,0 +1,55 @@
+@model IEnumerable<PharmacyApp.Models.Order>
+@{
+    ViewData["Title"] = "Поръчки";
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Поръчки</h2>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Създай нова поръчка
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning shadow-sm">Няма налични поръчки.</div>
+    }
+    else
+    {
+        <table class="table table-hover shadow-sm align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Клиент</th>
+                    <th>Дата на създаване</th>
+                    <th class="text-center">Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model)
+                {
+                    <tr>
+                        <td>@order.Id</td>
+                        <td>@order.Customer?.FullName</td>
+                        <td>@order.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td class="text-center">
+                            <div class="btn-group">
+                                <a asp-action="Details" asp-route-id="@order.Id" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye"></i> Детайли
+                                </a>
+                                <a asp-action="Edit" asp-route-id="@order.Id" class="btn btn-sm btn-outline-warning">
+                                    <i class="bi bi-pencil"></i> Редактирай
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@order.Id" class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-trash"></i> Изтрий
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

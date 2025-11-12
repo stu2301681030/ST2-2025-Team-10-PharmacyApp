@@ -1,0 +1,45 @@
+@model PharmacyApp.Models.Order
+@{
+    ViewData["Title"] = "Редактиране на поръчка";
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Редактиране на поръчка №@Model.Id</h2>
+
+    <form asp-action="Edit" method="post" class="card p-4 shadow-sm" style="max-width:600px;">
+        <input type="hidden" name="id" value="@Model.Id" />
+
+        <div class="mb-3">
+            <label class="form-label">Клиент</label>
+            <select name="customerId" class="form-select">
+                @foreach (var c in ViewBag.Customers)
+                {
+                    <option value="@c.Id" selected="@(c.Id == Model.CustomerId)">
+                        @c.FullName
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Лекарство</label>
+            <select name="medicineId" class="form-select">
+                @foreach (var item in ViewBag.Medicines)
+                {
+                    <option value="@item.Id" selected="@(Model.OrderItems.FirstOrDefault()?.MedicineId == item.Id)">
+                        @item.Name (@item.Price лв)
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Количество</label>
+            <input type="number" name="quantity" value="@(Model.OrderItems.FirstOrDefault()?.Quantity ?? 1)" class="form-control" min="1" />
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">💾 Запази</button>
+        <a asp-action="Index" class="btn btn-secondary w-100 mt-2">Назад</a>
+    </form>
+</div>

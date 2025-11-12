@@ -1,0 +1,38 @@
+@model PharmacyApp.Models.Medicine
+@{
+    ViewData["Title"] = "Добави лекарство";
+}
+
+<h2><i class="bi bi-plus-circle text-primary"></i> Добави ново лекарство</h2>
+
+<div class="card p-4 shadow-sm mt-3">
+    <form asp-action="Create" method="post">
+        <div class="mb-3">
+            <label class="form-label">Име</label>
+            <input asp-for="Name" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Описание</label>
+            <textarea asp-for="Description" class="form-control"></textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Цена (лв)</label>
+            <input asp-for="Price" class="form-control" type="number" step="0.01" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Наличност</label>
+            <input asp-for="Stock" class="form-control" type="number" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Доставчик</label>
+            <select asp-for="SupplierId" class="form-select">
+                @foreach (var s in ViewBag.Suppliers)
+                {
+                    <option value="@s.Id">@s.Name</option>
+                }
+            </select>
+        </div>
+        <button type="submit" class="btn btn-success"><i class="bi bi-check-circle"></i> Запиши</button>
+        <a href="/Medicines/Index" class="btn btn-outline-secondary">Отказ</a>
+    </form>
+</div>

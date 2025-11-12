@@ -1,0 +1,60 @@
+@model IEnumerable<PharmacyApp.Models.Customer>
+@{
+    ViewData["Title"] = "Клиенти";
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Клиенти</h2>
+        <a href="/Customers/Create" class="btn btn-primary">
+            <i class="bi bi-person-plus"></i> Добави клиент
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning shadow-sm">Няма добавени клиенти.</div>
+    }
+    else
+    {
+        <table class="table table-hover shadow-sm align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Име</th>
+                    <th>Имейл</th>
+                    <th>Телефон</th>
+                    <th>Град</th>
+                    <th class="text-center">Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    <tr>
+                        <td>@c.FullName</td>
+                        <td>@c.Email</td>
+                        <td>@c.Phone</td>
+                        <td>@c.City</td>
+                        <td class="text-center">
+                            <div class="btn-group">
+                                <a href="/Customers/Edit/@c.Id" class="btn btn-sm btn-outline-warning">
+                                    <i class="bi bi-pencil"></i> Редактирай
+                                </a>
+                                <a href="/Customers/Delete/@c.Id" class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-trash"></i> Изтрий
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<style>
+    .btn-group a {
+        margin-right: 6px;
+    }
+</style>

@@ -1,0 +1,40 @@
+@model IEnumerable<PharmacyApp.Models.Supplier>
+
+@{
+    ViewData["Title"] = "Доставчици";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Списък на доставчици</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning">Няма добавени доставчици.</div>
+    }
+    else
+    {
+        <table class="table table-striped table-hover shadow-sm">
+            <thead class="table-light">
+                <tr>
+                    <th>Име</th>
+                    <th>Телефон</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var s in Model)
+                {
+                    <tr>
+                        <td>@s.Name</td>
+                        <td>@s.Phone</td>
+                        <td>
+                            <a href="/Suppliers/Details/@s.Id" class="btn btn-sm btn-outline-primary">
+                                Детайли
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

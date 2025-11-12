@@ -1,0 +1,11 @@
+@model IEnumerable<PharmacyApp.Models.Medicine>
+<h1>Reports</h1>
+<p><a asp-action="Summary">Generate Summary (via local LLM)</a></p>
+<table class="table">
+<thead><tr><th>Name</th><th>Stock</th><th>Price</th></tr></thead>
+<tbody>
+@foreach(var m in Model) {
+    <tr><td>@m.Name</td><td>@m.Stock</td><td>@m.Price</td></tr>
+}
+</tbody>
+</table>

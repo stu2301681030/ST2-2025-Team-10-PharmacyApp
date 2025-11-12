@@ -1,0 +1,21 @@
+@model PharmacyApp.Models.Order
+@{
+    ViewData["Title"] = "Изтриване на поръчка";
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <h2 class="text-danger mb-4">Сигурни ли сте, че искате да изтриете поръчка №@Model.Id?</h2>
+
+    <div class="card p-4 shadow-sm" style="max-width:600px;">
+        <p><strong>Клиент:</strong> @Model.Customer?.FullName</p>
+        <p><strong>Дата:</strong> @Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")</p>
+
+        <form asp-action="Delete" method="post">
+
+            <input type="hidden" name="id" value="@Model.Id" />
+            <button type="submit" class="btn btn-danger w-100">Да, изтрий</button>
+            <a asp-action="Index" class="btn btn-secondary w-100 mt-2">Отказ</a>
+        </form>
+    </div>
+</div>
